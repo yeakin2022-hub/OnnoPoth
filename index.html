@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OnnoPoth</title>
+<meta name="claude:search" content="A Bangla mobile mini website for OnnoPoth with swipeable Home, Events, About and Account pages. Visitors read event details, try sign up and log in, and open a WhatsApp support panel. Navy and yellow with an animated logo.">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600&family=Noto+Serif+Bengali:wght@600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07112b;--y:#e9bd55;--gold:linear-gradient(135deg,#f8dc8c,#dca634);--t:#f7f4ec;--m:#aeb8d4;--line:#ffffff17;--card:linear-gradient(160deg,#ffffff0f,#ffffff05);--ink:#0b1738;--serif:'Playfair Display','Noto Serif Bengali',serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050c20}}
+:root[data-theme="dark"]{--bg:#050c20}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;max-width:520px;margin:0 auto;background:radial-gradient(90% 55% at 50% 0,#1b3272 0,transparent 100%),var(--bg);color:var(--t);font:400 1rem/1.7 'Anek Bangla',sans-serif}
+h1,h2,h3,.brand,.word,.day{font-family:var(--serif);line-height:1.4;font-weight:600}
+h1{font-size:1.4rem}h2{font-size:1.9rem;margin-bottom:4px}h3{font-size:1.25rem}p,li{color:var(--m)}b{color:var(--t)}
+button,.btn{font:600 1rem 'Anek Bangla',sans-serif;cursor:pointer;color:inherit;text-decoration:none;background:none;border:0}
+.btn{display:block;text-align:center;background:var(--gold);color:var(--ink);border:1px solid transparent;border-radius:99px;padding:12px 18px;box-shadow:0 8px 24px #dca63433;transition:transform .15s}
+.btn.line{background:#ffffff08;color:var(--t);border-color:#e9bd5566;box-shadow:none}.btn:active{transform:scale(.96)}
+:focus-visible{outline:2px solid #92adfd;outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:9px;align-items:center;font-family:var(--serif);font-size:1.3rem}
+header .btn{background:#ffffff0a;color:var(--y);border-color:#e9bd5555;box-shadow:none;padding:4px 16px;font-size:.9rem}
+main{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+section{flex:0 0 100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:22px 22px 32px}
+section.on>*{animation:in .55s cubic-bezier(.2,.7,.2,1) both}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.home{display:flex;flex-direction:column;justify-content:safe center;text-align:center;gap:14px}
+.logo{fill:none;stroke:#fff;stroke-width:34;stroke-linecap:round}.logo circle{fill:#92adfd;stroke:none}
+.halo{flex:none;width:184px;height:184px;margin:0 auto;display:grid;place-items:center;border-radius:50%;border:1px solid #e9bd5540;box-shadow:0 0 0 14px #ffffff05,0 0 60px #92adfd33,inset 0 0 40px #92adfd1f}
+.big{width:92px;height:120px}
+.on .big path{stroke-dasharray:1;animation:draw 1.5s ease-in-out both}@keyframes draw{from{stroke-dashoffset:1}}
+.on .big circle{animation:pop .5s 1.2s both;transform-origin:398px 244px}@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.4)}}
+.word{font-size:2.7rem;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border-block:1px solid var(--line);padding:10px 0;font-size:.9rem;color:var(--m)}.pillars span+span{border-left:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 18px 40px #0004}
+section[aria-label="পরিচিতি"] .card{background:none;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0 0;margin-top:22px}
+.card>h3{color:var(--y);margin-bottom:6px}
+.card ul,details ul{padding-left:20px}li::marker{color:var(--y)}
+.day{display:flex;align-items:center;gap:12px;color:var(--y);font-size:2.6rem;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}.day small{font:400 .9rem/1.5 'Anek Bangla',sans-serif;color:var(--m)}
+.hot{border-color:#e9bd5580;background:linear-gradient(160deg,#e9bd5526,#ffffff06 60%)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.chips span{background:#ffffff0d;border-radius:99px;padding:1px 11px;font-size:.85rem}
+details{margin-bottom:16px}summary{cursor:pointer;font-weight:600;color:var(--y)}
+.event .btn{width:100%}
+label{display:block;margin-top:14px;font-weight:500}
+input,textarea,select{width:100%;margin-top:5px;padding:12px 14px;font:inherit;color:var(--t);background:#0003;border:1px solid #ffffff26;border-radius:14px}
+input:focus,textarea:focus{border-color:var(--y)}
+.check{display:flex;gap:8px;align-items:center}.check input{width:auto;margin:0;accent-color:#e9bd55}
+form .btn,#me .btn{width:100%;margin-top:16px}
+.msg{color:#ffc9bd;margin-top:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0004;padding:4px;border-radius:99px}.seg button{padding:8px;border-radius:99px}.seg [aria-pressed=true]{background:var(--gold);color:var(--ink)}
+[hidden]{display:none!important}
+nav{position:relative;margin:0 14px 10px;background:#ffffff0d;border:1px solid var(--line);border-radius:99px;padding:5px}
+.road{position:absolute;inset:5px}
+#dot{width:25%;height:100%;border-radius:99px;background:#e9bd5524;border:1px solid #e9bd5566}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}.tabs button{padding:8px 0;color:var(--m);font-size:.9rem}.tabs [aria-current]{color:var(--y)}
+dialog{margin:auto auto 0;width:100%;max-width:520px;background:#101d42;color:var(--t);border:0;border-top:1px solid #e9bd5566;border-radius:28px 28px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom,0px))}
+dialog[open]{animation:in .3s}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+dialog{max-height:92%;overflow-y:auto}
+.shead{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}.shead p{font-size:.9rem}
+#close{flex:none;width:36px;height:36px;border-radius:50%;background:#ffffff12;color:var(--m)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}.types label{margin:0;display:grid}.types input{position:absolute;opacity:0;width:1px;height:1px}
+.types span{display:flex;align-items:center;min-height:58px;padding:8px 12px;border:1px solid var(--line);border-radius:16px;background:#ffffff08;font-size:.92rem;line-height:1.45;cursor:pointer}
+.types input:checked+span{border-color:var(--y);background:#e9bd5524;color:var(--y)}.types input:focus-visible+span{outline:2px solid #92adfd;outline-offset:2px}
+.send{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}
+.note{text-align:center;font-size:.82rem;margin-top:10px}
+dt{color:var(--m);font-size:.85rem}dd{font-size:1.15rem;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<button class="brand" data-go="0" lang="en"><svg class="logo" width="20" height="28" viewBox="245 205 240 315" aria-hidden="true"><path d="M398 244 304 338.500A87 87 0 1 0 427 338.500"/><circle cx="398" cy="244" r="26"/></svg>OnnoPoth</button>
+<button class="btn" data-support>সাপোর্ট</button>
+</header>
+<main id="pager">
+<section class="home" aria-label="হোম">
+<div class="halo"><svg class="logo big" viewBox="245 205 240 315" role="img" aria-label="OnnoPoth লোগো"><path pathLength="1" d="M398 244 304 338.500A87 87 0 1 0 427 338.500"/><circle cx="398" cy="244" r="26"/></svg></div>
+<div class="word" lang="en">OnnoPoth</div>
+<h1>চেনা রাস্তার বাইরে, নতুন কিছু করার পথ।</h1>
+<p><span lang="en">OnnoPoth</span> শেখা, ভাবনা আর মানুষের পাশে থাকার একটি জায়গা। বই আড্ডা, কর্মশালা আর সাংস্কৃতিক আয়োজনে আমরা একসাথে শিখি।</p>
+<div class="two"><button class="btn" data-go="3">যোগ দিন</button><button class="btn line" data-go="1">ইভেন্ট দেখুন</button></div>
+<div class="pillars"><span>পাঠচক্র</span><span>কর্মশালা</span><span>সংস্কৃতি</span></div>
+</section>
+
+<section aria-label="ইভেন্ট">
+<h2 lang="en">Upcoming Events</h2>
+<p>তারিখ, সময় ও অনুষ্ঠানসূচি আপাতত নমুনা।</p>
+<article class="card event hot">
+<div class="day">১৬<small>জানুয়ারি<br>২০২৭, শনিবার</small></div>
+<h3 lang="en">Book Talk</h3>
+<p>পড়া বইয়ের গল্প, প্রিয় চরিত্র আর ভিন্ন মত নিয়ে খোলা আড্ডা। পুরো বই শেষ করে আসা জরুরি নয়।</p>
+<div class="chips"><span>বিকেল ৪টা – ৬টা</span><span>সবার জন্য</span><span>স্থান পরে জানানো হবে</span></div>
+<details><summary>কী কী থাকবে</summary><ul><li>পরিচয় পর্ব</li><li>পছন্দের বই নিয়ে তিন মিনিটের কথা</li><li>দলীয় আলোচনা ও পরের বই বাছাই</li></ul></details>
+<button class="btn" data-event="Book Talk">আমি যেতে চাই</button>
+</article>
+<article class="card event">
+<div class="day">৬<small>ফেব্রুয়ারি<br>২০২৭, শনিবার</small></div>
+<h3 lang="en">Skills Workshop</h3>
+<p>ডিজাইন ও প্রযুক্তি হাতে-কলমে শেখার দিন। আগের অভিজ্ঞতা না থাকলেও চলবে।</p>
+<div class="chips"><span>সকাল ১০টা – দুপুর ১টা</span><span>নতুনদের জন্য</span><span>স্থান পরে জানানো হবে</span></div>
+<details><summary>কী কী থাকবে</summary><ul><li>ডিজাইনের মৌলিক ধারণা</li><li>ছোট দলে একটি পোস্টার তৈরি</li><li>কাজ দেখানো ও মতামত</li></ul></details>
+<button class="btn line" data-event="Skills Workshop">আমি যেতে চাই</button>
+</article>
+<article class="card event">
+<div class="day">২১<small>ফেব্রুয়ারি<br>২০২৭, রবিবার</small></div>
+<h3 lang="en">Mother Language Day Program</h3>
+<p>১৯৫২ সালের ভাষা শহিদদের স্মরণে শ্রদ্ধা, কথা আর সাংস্কৃতিক আয়োজন।</p>
+<div class="chips"><span>সকাল ৭টা থেকে</span><span>সবার জন্য</span><span>স্থান পরে জানানো হবে</span></div>
+<details><summary>কী কী থাকবে</summary><ul><li>শ্রদ্ধা নিবেদন</li><li>আবৃত্তি ও গান</li><li>দেয়ালিকা প্রদর্শনী</li></ul></details>
+<button class="btn line" data-event="Mother Language Day Program">আমি যেতে চাই</button>
+</article>
+</section>
+
+<section aria-label="পরিচিতি">
+<h2>আমাদের কথা</h2>
+<p><b><span lang="en">OnnoPoth</span> মানে অন্য পথ।</b> সবাই যে রাস্তায় হাঁটে, তার বাইরেও শেখার আর কিছু করার পথ আছে। প্রশ্ন করা, একসাথে শেখা আর ছোট ছোট কাজে বদল আনাই আমাদের ভাবনা।</p>
+<div class="card"><h3>আমাদের লক্ষ্য</h3><p>তরুণদের জন্য এমন একটি খোলা জায়গা তৈরি করা, যেখানে প্রশ্ন করা যায়, ভুল থেকে শেখা যায় আর ভিন্ন মতও শোনা হয়।</p></div>
+<div class="card"><h3>আমরা কী করি</h3><ul><li><b>পাঠচক্র:</b> বই পড়া ও খোলা আলোচনা</li><li><b>কর্মশালা:</b> ডিজাইন ও প্রযুক্তি হাতে-কলমে শেখা</li><li><b>সাংস্কৃতিক আয়োজন:</b> বিশেষ দিবস, আবৃত্তি ও দেয়ালিকা</li><li><b>সামাজিক উদ্যোগ:</b> প্রয়োজনে মানুষের পাশে দাঁড়ানো</li></ul></div>
+<div class="card"><h3>কীভাবে কাজ করি</h3><p>ছোট ছোট দলে, সবার মতামত নিয়ে। প্রতিটি আয়োজনের পর কী ভালো হলো আর কী বদলানো দরকার, তা নিয়ে কথা বলি।</p></div>
+<div class="card"><h3>কে যোগ দিতে পারেন</h3><p>আগ্রহ আর একটু সময় থাকলেই যে কেউ। আগে থেকে কোনো দক্ষতা থাকা জরুরি নয়।</p></div>
+<button class="btn" data-go="3" style="width:100%;margin-top:16px">আমাদের সাথে যোগ দিন</button>
+</section>
+
+<section aria-label="অ্যাকাউন্ট">
+<h2>অ্যাকাউন্ট</h2>
+<p id="demo">ডেমো: তথ্য শুধু এই ডিভাইসে থাকে। আসল পাসওয়ার্ড ব্যবহার করবেন না।</p>
+<div class="card" id="auth">
+<div class="seg"><button data-mode="login" aria-pressed="false">লগ ইন</button><button data-mode="signup" aria-pressed="true">সাইন আপ</button></div>
+<form id="form" novalidate>
+<label id="nameRow">আপনার নাম<input id="name" autocomplete="name"></label>
+<label>মোবাইল নম্বর বা ইমেইল<input id="uid" autocomplete="username"></label>
+<label>পাসওয়ার্ড<input id="pw" type="password"></label>
+<label class="check"><input type="checkbox" id="show">পাসওয়ার্ড দেখুন</label>
+<p class="msg" id="msg" role="alert"></p>
+<button class="btn" id="submit">অ্যাকাউন্ট তৈরি করুন</button>
+</form>
+</div>
+<div class="card" id="me" hidden>
+<dl id="info"></dl>
+<form id="pform" novalidate hidden></form>
+<button class="btn" id="edit">তথ্য সম্পাদনা করুন</button>
+<button class="btn line" id="out">লগ আউট</button>
+</div>
+</section>
+</main>
+<nav aria-label="পাতা"><div class="road"><div id="dot"></div></div>
+<div class="tabs"><button data-go="0">হোম</button><button data-go="1">ইভেন্ট</button><button data-go="2">পরিচিতি</button><button data-go="3">অ্যাকাউন্ট</button></div></nav>
+
+<dialog id="support" aria-labelledby="stitle">
+<div class="shead"><div><h3 id="stitle">কীভাবে সাহায্য করতে পারি?</h3><p>আপনার সমস্যার ধরন বেছে নিন</p></div><button id="close" aria-label="বন্ধ করুন">✕</button></div>
+<div class="types" role="radiogroup" aria-label="সমস্যার ধরন">
+<label><input type="radio" name="type" value="লগ ইন বা অ্যাকাউন্ট সমস্যা" data-hint="কী করতে গিয়ে আটকে গেছেন?"><span>লগ ইন বা অ্যাকাউন্ট সমস্যা</span></label>
+<label><input type="radio" name="type" value="ইভেন্টের তথ্য চাই" data-hint="কোন ইভেন্ট, আর কী জানতে চান?"><span>ইভেন্টের তথ্য চাই</span></label>
+<label><input type="radio" name="type" value="ইভেন্টে অংশ নিতে চাই" data-hint="ইভেন্টের নাম লিখুন"><span>ইভেন্টে অংশ নিতে চাই</span></label>
+<label><input type="radio" name="type" value="ওয়েবসাইটে সমস্যা" data-hint="কোন পাতায় কী সমস্যা হচ্ছে?"><span>ওয়েবসাইটে সমস্যা</span></label>
+<label><input type="radio" name="type" value="পরামর্শ বা অভিযোগ" data-hint="আপনার কথাটি লিখুন"><span>পরামর্শ বা অভিযোগ</span></label>
+<label><input type="radio" name="type" value="অন্য কিছু" data-hint="কী বিষয়ে সাহায্য দরকার?"><span>অন্য কিছু</span></label>
+</div>
+<label>বিস্তারিত<textarea id="text" rows="3" placeholder="চাইলে সংক্ষেপে লিখুন"></textarea></label>
+<p class="msg" id="smsg" role="alert"></p>
+<a class="btn send" id="wa" target="_blank" rel="noopener" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg>হোয়াটসঅ্যাপে পাঠান</a>
+<p class="note">হোয়াটসঅ্যাপ খুললে সেখানে Send বোতাম চাপুন।</p>
+</dialog>
+
+<script>
+const WHATSAPP='8801319711956'; // দেশের কোডসহ নম্বর, যেমন 8801XXXXXXXXX
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const pager=$('pager'),pages=[...pager.children];
+let cur=-1,mode='signup',users={},me='';
+try{users=JSON.parse(localStorage.getItem('op_users'))||{};me=localStorage.getItem('op_me')||''}catch(e){}
+function save(){try{localStorage.setItem('op_users',JSON.stringify(users));localStorage.setItem('op_me',me)}catch(e){}}
+function mark(i){
+  if(i===cur||!pages[i])return;cur=i;
+  pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.inert=n!==i});
+  all('.tabs button').forEach((t,n)=>n===i?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
+}
+const go=i=>pager.scrollTo({left:i*pager.clientWidth,behavior:'smooth'});
+pager.addEventListener('scroll',()=>{const x=pager.scrollLeft/pager.clientWidth;$('dot').style.transform=`translateX(${x*100}%)`;mark(Math.round(x))},{passive:true});
+addEventListener('resize',()=>pager.scrollLeft=cur*pager.clientWidth);
+function render(){
+  const u=users[me];
+  $('auth').hidden=$('demo').hidden=!!u;$('me').hidden=!u;
+  all('[data-event]').forEach(b=>b.textContent=u&&u.events.includes(b.dataset.event)?'✓ তালিকায় আছে (বাদ দিন)':'আমি যেতে চাই');
+  if(!u)return;
+  const mail=me.includes('@'),val={phone:mail?'':me,email:mail?me:'',...u.profile,name:u.name};
+  $('info').replaceChildren(...FIELDS.flatMap(([k,l])=>[el('dt',l),el('dd',val[k]||'যোগ করা হয়নি')]));
+  const f=$('pform').elements;
+  FIELDS.forEach(([k])=>f[k].value=val[k]||'');
+  const custom=!!val.inst&&!INST.includes(val.inst);
+  if(custom)f.inst.value=OTHER;
+  f.other.value=custom?val.inst:'';
+  $('otherRow').hidden=!custom;
+  setEdit(false);
+}
+const FIELDS=[['name','পূর্ণ নাম'],['inst','পলিটেকনিক ইনস্টিটিউট'],['dept','ডিপার্টমেন্ট'],['sem','সেমিস্টার'],['phone','যোগাযোগের নম্বর'],['email','ইমেইল ঠিকানা']];
+const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+const OTHER='অন্যান্য (তালিকায় নেই)';
+const INST='বরগুনা,বরিশাল,ভোলা,পটুয়াখালী,ব্রাহ্মণবাড়িয়া,চাঁদপুর,চট্টগ্রাম,কুমিল্লা,কক্সবাজার,ফেনী,লক্ষ্মীপুর,ঢাকা,ফরিদপুর,গোপালগঞ্জ,কিশোরগঞ্জ,মুন্সিগঞ্জ,নরসিংদী,শরীয়তপুর,টাঙ্গাইল,যশোর,ঝিনাইদহ,খুলনা,কুষ্টিয়া,মাগুরা,সাতক্ষীরা,ময়মনসিংহ,শেরপুর,বগুড়া,চাঁপাইনবাবগঞ্জ,নওগাঁ,পাবনা,রাজশাহী,সিরাজগঞ্জ,দিনাজপুর,কুড়িগ্রাম,রংপুর,ঠাকুরগাঁও,হবিগঞ্জ,মৌলভীবাজার,সিলেট'.split(',').map(d=>d+' সরকারি পলিটেকনিক ইনস্টিটিউট')
+.concat(['ঢাকা','চট্টগ্রাম','খুলনা','রাজশাহী'].map(d=>d+' সরকারি মহিলা পলিটেকনিক ইনস্টিটিউট'),['কুমিল্লা','যশোর','রাজশাহী'].map(d=>d+' সরকারি সার্ভে ইনস্টিটিউট'),['বাংলাদেশ সুইডেন সরকারি পলিটেকনিক ইনস্টিটিউট','বাংলাদেশ গ্লাস অ্যান্ড সিরামিকস ইনস্টিটিউট','গ্রাফিক আর্টস ইনস্টিটিউট','ফেনী সরকারি কম্পিউটার ইনস্টিটিউট']).sort((a,b)=>a.localeCompare(b,'bn'));
+const DEPTS='কম্পিউটার,সিভিল,ইলেকট্রিক্যাল,মেকানিক্যাল,ইলেকট্রনিক্স,পাওয়ার,অটোমোবাইল,আর্কিটেকচার অ্যান্ড ইন্টেরিয়র ডিজাইন,কেমিক্যাল,ফুড,রেফ্রিজারেশন অ্যান্ড এয়ার কন্ডিশনিং,এনভায়রনমেন্টাল,কনস্ট্রাকশন,মেকাট্রনিক্স,ইলেকট্রোমেডিক্যাল,টেলিকমিউনিকেশন,সার্ভেয়িং,সিরামিক,গ্লাস,গ্রাফিক ডিজাইন,প্রিন্টিং,মাইনিং অ্যান্ড মাইন সার্ভে,অন্যান্য'.split(',');
+const pick=(k,list)=>`<select name="${k}"><option value="">বেছে নিন</option>${list.map(o=>`<option>${o}</option>`).join('')}</select>`;
+$('pform').innerHTML=FIELDS.map(([k,l])=>`<label>${l}${k==='inst'?pick(k,[...INST,OTHER]):k==='dept'?pick(k,DEPTS):`<input name="${k}">`}</label>`+(k==='inst'?'<label id="otherRow" hidden>প্রতিষ্ঠানের নাম লিখুন<input name="other"></label>':'')).join('')+'<p class="msg" id="pmsg" role="alert"></p><button class="btn">সংরক্ষণ করুন</button>';
+$('pform').elements.inst.onchange=e=>$('otherRow').hidden=e.target.value!==OTHER;
+function setEdit(on){
+  $('pform').hidden=!on;$('info').hidden=on;$('pmsg').textContent='';
+  $('edit').textContent=on?'বাতিল করুন':'তথ্য সম্পাদনা করুন';
+}
+$('edit').onclick=()=>$('pform').hidden?setEdit(true):render();
+$('pform').onsubmit=e=>{
+  e.preventDefault();
+  const d=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]));
+  d.phone=d.phone.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/[\s-]/g,'').replace(/^\+?88/,'');
+  const err=!d.name?'পূর্ণ নাম লিখুন।':d.phone&&!/^01[3-9]\d{8}$/.test(d.phone)?'সঠিক মোবাইল নম্বর লিখুন।':d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)?'সঠিক ইমেইল লিখুন।':'';
+  if(err){$('pmsg').textContent=err;return}
+  if(d.inst===OTHER)d.inst=d.other;
+  delete d.other;
+  const {name,...profile}=d;Object.assign(users[me],{name,profile});save();render();
+};
+function setMode(m){
+  mode=m;$('nameRow').hidden=m==='login';$('msg').textContent='';
+  $('submit').textContent=m==='login'?'লগ ইন করুন':'অ্যাকাউন্ট তৈরি করুন';
+  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)go(+b.dataset.go);
+  if(b.dataset.mode)setMode(b.dataset.mode);
+  if(b.dataset.event){
+    const u=users[me],n=b.dataset.event;
+    if(!u){$('msg').textContent='ইভেন্ট বাছাই করতে আগে সাইন আপ বা লগ ইন করুন।';go(3);return}
+    u.events=u.events.includes(n)?u.events.filter(x=>x!==n):[...u.events,n];save();render();
+  }
+  if(b.hasAttribute('data-support')){
+    $('smsg').textContent='';$('support').showModal();
+  }
+});
+$('close').onclick=()=>$('support').close();
+all('[name=type]').forEach(r=>r.onchange=()=>{$('text').placeholder=r.dataset.hint;$('smsg').textContent=''});
+$('wa').onclick=e=>{
+  const type=document.querySelector('[name=type]:checked')?.value,t=$('text').value.trim(),u=users[me];
+  const err=!type?'আগে সমস্যার ধরন বেছে নিন।':type==='অন্য কিছু'&&!t?'বিষয়টি সংক্ষেপে লিখুন।':'';
+  $('smsg').textContent=err;
+  if(err){e.preventDefault();return}
+  const body=['OnnoPoth সাপোর্ট','ধরন: '+type,u?'নাম: '+u.name:'',t?'বিস্তারিত: '+t:''].filter(Boolean).join('\n');
+  $('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(body)}`;
+};
+$('show').onchange=()=>$('pw').type=$('show').checked?'text':'password';
+$('out').onclick=()=>{me='';$('text').value='';all('[name=type]').forEach(r=>r.checked=false);save();setMode('login');render()};
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),pw=$('pw').value;
+  const id=$('uid').value.trim().toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+  const fail=t=>$('msg').textContent=t;
+  if(mode==='signup'&&!name)return fail('আপনার নাম লিখুন।');
+  if(!/^(01[3-9]\d{8}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(id))return fail('সঠিক মোবাইল নম্বর বা ইমেইল লিখুন।');
+  if(pw.length<6)return fail('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+':'+pw));
+  const hash=[...new Uint8Array(bytes)].join('.');
+  if(mode==='signup'){
+    if(users[id])return fail('এই অ্যাকাউন্ট আগে থেকেই আছে। লগ ইন করুন।');
+    users[id]={name,hash,events:[]};
+  }else if(!users[id]||users[id].hash!==hash)return fail('তথ্য মিলছে না। আবার চেষ্টা করুন।');
+  me=id;save();$('form').reset();$('pw').type='password';fail('');render();
+  if(mode==='signup')setEdit(true);
+};
+render();mark(0);
+</script>
+</body>
+</html>
