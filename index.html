@@ -66,6 +66,9 @@ dialog{max-height:92%;overflow-y:auto}
 .send{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}
 .note{text-align:center;font-size:.82rem;margin-top:10px}
 dt{color:var(--m);font-size:.85rem}dd{font-size:1.15rem;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;overflow-wrap:anywhere}
+.link{width:100%;margin-top:14px;color:var(--y);font-size:.95rem}
+.x{flex:none;width:36px;height:36px;border-radius:50%;background:#ffffff12}
+#rform .btn{margin-top:14px}.join[hidden]+.btn{grid-column:1/-1}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -80,7 +83,7 @@ dt{color:var(--m);font-size:.85rem}dd{font-size:1.15rem;font-weight:600;border-b
 <div class="word" lang="en">OnnoPoth</div>
 <h1>চেনা রাস্তার বাইরে, নতুন কিছু করার পথ।</h1>
 <p><span lang="en">OnnoPoth</span> শেখা, ভাবনা আর মানুষের পাশে থাকার একটি জায়গা। বই আড্ডা, কর্মশালা আর সাংস্কৃতিক আয়োজনে আমরা একসাথে শিখি।</p>
-<div class="two"><button class="btn" data-go="3">যোগ দিন</button><button class="btn line" data-go="1">ইভেন্ট দেখুন</button></div>
+<div class="two"><button class="btn join" data-go="3">যোগ দিন</button><button class="btn line" data-go="1">ইভেন্ট দেখুন</button></div>
 <div class="pillars"><span>পাঠচক্র</span><span>কর্মশালা</span><span>সংস্কৃতি</span></div>
 </section>
 
@@ -96,7 +99,7 @@ dt{color:var(--m);font-size:.85rem}dd{font-size:1.15rem;font-weight:600;border-b
 <div class="card"><h3>আমরা কী করি</h3><ul><li><b>পাঠচক্র:</b> বই পড়া ও খোলা আলোচনা</li><li><b>কর্মশালা:</b> ডিজাইন ও প্রযুক্তি হাতে-কলমে শেখা</li><li><b>সাংস্কৃতিক আয়োজন:</b> বিশেষ দিবস, আবৃত্তি ও দেয়ালিকা</li><li><b>সামাজিক উদ্যোগ:</b> প্রয়োজনে মানুষের পাশে দাঁড়ানো</li></ul></div>
 <div class="card"><h3>কীভাবে কাজ করি</h3><p>ছোট ছোট দলে, সবার মতামত নিয়ে। প্রতিটি আয়োজনের পর কী ভালো হলো আর কী বদলানো দরকার, তা নিয়ে কথা বলি।</p></div>
 <div class="card"><h3>কে যোগ দিতে পারেন</h3><p>আগ্রহ আর একটু সময় থাকলেই যে কেউ। আগে থেকে কোনো দক্ষতা থাকা জরুরি নয়।</p></div>
-<button class="btn" data-go="3" style="width:100%;margin-top:16px">আমাদের সাথে যোগ দিন</button>
+<button class="btn join" data-go="3" style="width:100%;margin-top:16px">আমাদের সাথে যোগ দিন</button>
 </section>
 
 <section aria-label="অ্যাকাউন্ট">
@@ -111,12 +114,15 @@ dt{color:var(--m);font-size:.85rem}dd{font-size:1.15rem;font-weight:600;border-b
 <label class="check"><input type="checkbox" id="show">পাসওয়ার্ড দেখুন</label>
 <p class="msg" id="msg" role="alert"></p>
 <button class="btn" id="submit">অ্যাকাউন্ট তৈরি করুন</button>
+<button type="button" class="link" id="forgot" hidden>পাসওয়ার্ড ভুলে গেছেন?</button>
 </form>
 </div>
 <div class="card" id="me" hidden>
 <dl id="info"></dl>
 <form id="pform" novalidate hidden></form>
 <button class="btn" id="edit">তথ্য সম্পাদনা করুন</button>
+<button class="btn line" id="cbtn">পাসওয়ার্ড বদলান</button>
+<form id="cform" novalidate hidden><label>পুরোনো পাসওয়ার্ড<input id="old" type="password" autocomplete="current-password"></label><label>নতুন পাসওয়ার্ড<input id="new1" type="password" autocomplete="new-password"></label><p class="msg" id="cmsg" role="alert"></p><button class="btn">নতুন পাসওয়ার্ড সংরক্ষণ</button></form>
 <button class="btn line" id="out">লগ আউট</button>
 </div>
 </section>
@@ -124,6 +130,10 @@ dt{color:var(--m);font-size:.85rem}dd{font-size:1.15rem;font-weight:600;border-b
 <nav aria-label="পাতা"><div class="road"><div id="dot"></div></div>
 <div class="tabs"><button data-go="0">হোম</button><button data-go="1">ইভেন্ট</button><button data-go="2">পরিচিতি</button><button data-go="3">অ্যাকাউন্ট</button></div></nav>
 
+<dialog id="rdlg"><div class="shead"><div><h3>পাসওয়ার্ড রিসেট</h3><p>আপনার ইমেইলে ৬ সংখ্যার কোড যাবে</p></div><button id="rclose" class="x" aria-label="বন্ধ করুন">✕</button></div>
+<form id="rform" novalidate><label>অ্যাকাউন্টের মোবাইল নম্বর বা ইমেইল<input id="rid"></label><button type="button" class="btn" id="send">কোড পাঠান</button>
+<div id="step2" hidden><label>কোড<input id="code" inputmode="numeric" autocomplete="one-time-code"></label><label>নতুন পাসওয়ার্ড<input id="new2" type="password" autocomplete="new-password"></label><button class="btn">পাসওয়ার্ড পাল্টান</button></div>
+<p class="msg" id="rmsg" role="alert"></p></form></dialog>
 <dialog id="support" aria-labelledby="stitle">
 <div class="shead"><div><h3 id="stitle">কীভাবে সাহায্য করতে পারি?</h3><p>আপনার সমস্যার ধরন বেছে নিন</p></div><button id="close" aria-label="বন্ধ করুন">✕</button></div>
 <div class="types" role="radiogroup" aria-label="সমস্যার ধরন">
@@ -192,7 +202,9 @@ function drawEvents(){
 }
 function render(){
   const u=user;
-  $('auth').hidden=$('demo').hidden=!!u;$('me').hidden=!u;
+  $('auth').hidden=$('demo').hidden=!!u;
+  all('.join').forEach(b=>b.hidden=!!u);
+  $('cform').hidden=true;$('cform').reset();$('me').hidden=!u;
   drawEvents();
   if(!u)return;
   const mail=u.login.includes('@'),val={phone:mail?'':u.login,email:mail?u.login:'',...u.profile,name:u.name};
@@ -206,7 +218,7 @@ function render(){
   setEdit(false);
 }
 function setMode(m){
-  mode=m;$('nameRow').hidden=m==='login';$('msg').textContent='';
+  mode=m;$('forgot').hidden=m!=='login';$('nameRow').hidden=m==='login';$('msg').textContent='';
   $('submit').textContent=m==='login'?'লগ ইন করুন':'অ্যাকাউন্ট তৈরি করুন';
   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
 }
@@ -263,6 +275,27 @@ $('pform').onsubmit=async e=>{
   delete d.other;
   const {name,...profile}=d;
   try{user=await api('me',{name,profile});render()}catch(x){$('pmsg').textContent=x.message}
+};
+const rid=()=>$('rid').value.trim().toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+$('forgot').onclick=()=>{$('rform').reset();$('step2').hidden=true;$('rmsg').textContent='';$('rid').value=$('uid').value;$('rdlg').showModal()};
+$('rclose').onclick=()=>$('rdlg').close();
+$('send').onclick=async()=>{
+  $('send').disabled=true;$('rmsg').textContent='অপেক্ষা করুন…';
+  try{await api('forgot',{login:rid()});$('step2').hidden=false;$('rmsg').textContent='অ্যাকাউন্টে ইমেইল যুক্ত থাকলে কোড গেছে। Spam ফোল্ডারও দেখুন। কোড না এলে সাপোর্টে জানান।'}
+  catch(e){$('rmsg').textContent=e.message}
+  $('send').disabled=false;
+};
+$('rform').onsubmit=async e=>{
+  e.preventDefault();
+  const code=$('code').value.trim().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+  try{await api('reset',{login:rid(),code,pw:$('new2').value});$('rdlg').close();setMode('login');$('uid').value=rid();$('msg').textContent='পাসওয়ার্ড পাল্টেছে। এবার লগ ইন করুন।'}
+  catch(x){$('rmsg').textContent=x.message}
+};
+$('cbtn').onclick=()=>{$('cform').hidden=!$('cform').hidden;$('cmsg').textContent=''};
+$('cform').onsubmit=async e=>{
+  e.preventDefault();
+  try{await api('password',{old:$('old').value,pw:$('new1').value});$('cform').reset();$('cmsg').textContent='পাসওয়ার্ড বদলে গেছে।'}
+  catch(x){$('cmsg').textContent=x.message}
 };
 mark(0);
 (async()=>{
