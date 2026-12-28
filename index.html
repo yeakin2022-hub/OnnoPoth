@@ -86,31 +86,7 @@ dt{color:var(--m);font-size:.85rem}dd{font-size:1.15rem;font-weight:600;border-b
 
 <section aria-label="ইভেন্ট">
 <h2 lang="en">Upcoming Events</h2>
-<p>তারিখ, সময় ও অনুষ্ঠানসূচি আপাতত নমুনা।</p>
-<article class="card event hot">
-<div class="day">১৬<small>জানুয়ারি<br>২০২৭, শনিবার</small></div>
-<h3 lang="en">Book Talk</h3>
-<p>পড়া বইয়ের গল্প, প্রিয় চরিত্র আর ভিন্ন মত নিয়ে খোলা আড্ডা। পুরো বই শেষ করে আসা জরুরি নয়।</p>
-<div class="chips"><span>বিকেল ৪টা – ৬টা</span><span>সবার জন্য</span><span>স্থান পরে জানানো হবে</span></div>
-<details><summary>কী কী থাকবে</summary><ul><li>পরিচয় পর্ব</li><li>পছন্দের বই নিয়ে তিন মিনিটের কথা</li><li>দলীয় আলোচনা ও পরের বই বাছাই</li></ul></details>
-<button class="btn" data-event="Book Talk">আমি যেতে চাই</button>
-</article>
-<article class="card event">
-<div class="day">৬<small>ফেব্রুয়ারি<br>২০২৭, শনিবার</small></div>
-<h3 lang="en">Skills Workshop</h3>
-<p>ডিজাইন ও প্রযুক্তি হাতে-কলমে শেখার দিন। আগের অভিজ্ঞতা না থাকলেও চলবে।</p>
-<div class="chips"><span>সকাল ১০টা – দুপুর ১টা</span><span>নতুনদের জন্য</span><span>স্থান পরে জানানো হবে</span></div>
-<details><summary>কী কী থাকবে</summary><ul><li>ডিজাইনের মৌলিক ধারণা</li><li>ছোট দলে একটি পোস্টার তৈরি</li><li>কাজ দেখানো ও মতামত</li></ul></details>
-<button class="btn line" data-event="Skills Workshop">আমি যেতে চাই</button>
-</article>
-<article class="card event">
-<div class="day">২১<small>ফেব্রুয়ারি<br>২০২৭, রবিবার</small></div>
-<h3 lang="en">Mother Language Day Program</h3>
-<p>১৯৫২ সালের ভাষা শহিদদের স্মরণে শ্রদ্ধা, কথা আর সাংস্কৃতিক আয়োজন।</p>
-<div class="chips"><span>সকাল ৭টা থেকে</span><span>সবার জন্য</span><span>স্থান পরে জানানো হবে</span></div>
-<details><summary>কী কী থাকবে</summary><ul><li>শ্রদ্ধা নিবেদন</li><li>আবৃত্তি ও গান</li><li>দেয়ালিকা প্রদর্শনী</li></ul></details>
-<button class="btn line" data-event="Mother Language Day Program">আমি যেতে চাই</button>
-</article>
+<div id="events"></div>
 </section>
 
 <section aria-label="পরিচিতি">
@@ -125,7 +101,7 @@ dt{color:var(--m);font-size:.85rem}dd{font-size:1.15rem;font-weight:600;border-b
 
 <section aria-label="অ্যাকাউন্ট">
 <h2>অ্যাকাউন্ট</h2>
-<p id="demo">ডেমো: তথ্য শুধু এই ডিভাইসে থাকে। আসল পাসওয়ার্ড ব্যবহার করবেন না।</p>
+<p id="demo">আপনার দেওয়া তথ্য OnnoPoth-এর অ্যাডমিন দেখতে পারবেন।</p>
 <div class="card" id="auth">
 <div class="seg"><button data-mode="login" aria-pressed="false">লগ ইন</button><button data-mode="signup" aria-pressed="true">সাইন আপ</button></div>
 <form id="form" novalidate>
@@ -165,12 +141,20 @@ dt{color:var(--m);font-size:.85rem}dd{font-size:1.15rem;font-weight:600;border-b
 </dialog>
 
 <script>
-const WHATSAPP='8801319711956'; // দেশের কোডসহ নম্বর, যেমন 8801XXXXXXXXX
+const WHATSAPP='8801319711956';
+const API='https://onnopoth.yeakin2022.workers.dev/api/';
 const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
 const pager=$('pager'),pages=[...pager.children];
-let cur=-1,mode='signup',users={},me='';
-try{users=JSON.parse(localStorage.getItem('op_users'))||{};me=localStorage.getItem('op_me')||''}catch(e){}
-function save(){try{localStorage.setItem('op_users',JSON.stringify(users));localStorage.setItem('op_me',me)}catch(e){}}
+let cur=-1,mode='signup',user=null,list=[],token='';
+try{token=localStorage.getItem('op_token')||''}catch(e){}
+function setToken(t){token=t;try{localStorage.setItem('op_token',t)}catch(e){}}
+async function api(path,body){
+  let r,d;
+  try{r=await fetch(API+path,{method:body?'POST':'GET',headers:token?{Authorization:'Bearer '+token}:{},body:body?JSON.stringify(body):undefined});d=await r.json()}
+  catch(e){throw Error('সার্ভারে সংযোগ হচ্ছে না। আবার চেষ্টা করুন।')}
+  if(!r.ok){if(r.status===401&&token){setToken('');user=null;render()}throw Error(d.error)}
+  return d;
+}
 function mark(i){
   if(i===cur||!pages[i])return;cur=i;
   pages.forEach((p,n)=>{p.classList.toggle('on',n===i);p.inert=n!==i});
@@ -179,21 +163,6 @@ function mark(i){
 const go=i=>pager.scrollTo({left:i*pager.clientWidth,behavior:'smooth'});
 pager.addEventListener('scroll',()=>{const x=pager.scrollLeft/pager.clientWidth;$('dot').style.transform=`translateX(${x*100}%)`;mark(Math.round(x))},{passive:true});
 addEventListener('resize',()=>pager.scrollLeft=cur*pager.clientWidth);
-function render(){
-  const u=users[me];
-  $('auth').hidden=$('demo').hidden=!!u;$('me').hidden=!u;
-  all('[data-event]').forEach(b=>b.textContent=u&&u.events.includes(b.dataset.event)?'✓ তালিকায় আছে (বাদ দিন)':'আমি যেতে চাই');
-  if(!u)return;
-  const mail=me.includes('@'),val={phone:mail?'':me,email:mail?me:'',...u.profile,name:u.name};
-  $('info').replaceChildren(...FIELDS.flatMap(([k,l])=>[el('dt',l),el('dd',val[k]||'যোগ করা হয়নি')]));
-  const f=$('pform').elements;
-  FIELDS.forEach(([k])=>f[k].value=val[k]||'');
-  const custom=!!val.inst&&!INST.includes(val.inst);
-  if(custom)f.inst.value=OTHER;
-  f.other.value=custom?val.inst:'';
-  $('otherRow').hidden=!custom;
-  setEdit(false);
-}
 const FIELDS=[['name','পূর্ণ নাম'],['inst','পলিটেকনিক ইনস্টিটিউট'],['dept','ডিপার্টমেন্ট'],['sem','সেমিস্টার'],['phone','যোগাযোগের নম্বর'],['email','ইমেইল ঠিকানা']];
 const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 const OTHER='অন্যান্য (তালিকায় নেই)';
@@ -207,8 +176,84 @@ function setEdit(on){
   $('pform').hidden=!on;$('info').hidden=on;$('pmsg').textContent='';
   $('edit').textContent=on?'বাতিল করুন':'তথ্য সম্পাদনা করুন';
 }
-$('edit').onclick=()=>$('pform').hidden?setEdit(true):render();
-$('pform').onsubmit=e=>{
+function drawEvents(){
+  const fmt=(d,o)=>new Date(d+'T00:00').toLocaleDateString('bn-BD',o);
+  $('events').replaceChildren(...list.map((x,i)=>{
+    const a=el('article','');a.className='card event'+(i?'':' hot');
+    const day=el('div',fmt(x.date,{day:'numeric'}));day.className='day';day.append(el('small',fmt(x.date,{month:'long',year:'numeric',weekday:'long'})));
+    const h=el('h3',x.title);h.lang='en';
+    const chips=el('div','');chips.className='chips';chips.append(...[x.time,x.audience,x.place].filter(Boolean).map(t=>el('span',t)));
+    a.append(day,h,el('p',x.info),chips);
+    if(x.items){const d=el('details',''),u=el('ul','');u.append(...x.items.split('\n').map(t=>el('li',t)));d.append(el('summary','কী কী থাকবে'),u);a.append(d)}
+    const b=el('button',user&&user.events.includes(x.id)?'✓ তালিকায় আছে (বাদ দিন)':'আমি যেতে চাই');b.className=i?'btn line':'btn';b.dataset.event=x.id;a.append(b);
+    return a;
+  }));
+  if(!list.length)$('events').append(el('p','এখন কোনো ইভেন্ট নেই।'));
+}
+function render(){
+  const u=user;
+  $('auth').hidden=$('demo').hidden=!!u;$('me').hidden=!u;
+  drawEvents();
+  if(!u)return;
+  const mail=u.login.includes('@'),val={phone:mail?'':u.login,email:mail?u.login:'',...u.profile,name:u.name};
+  $('info').replaceChildren(...FIELDS.flatMap(([k,l])=>[el('dt',l),el('dd',val[k]||'যোগ করা হয়নি')]));
+  const f=$('pform').elements;
+  FIELDS.forEach(([k])=>f[k].value=val[k]||'');
+  const custom=!!val.inst&&!INST.includes(val.inst);
+  if(custom)f.inst.value=OTHER;
+  f.other.value=custom?val.inst:'';
+  $('otherRow').hidden=!custom;
+  setEdit(false);
+}
+function setMode(m){
+  mode=m;$('nameRow').hidden=m==='login';$('msg').textContent='';
+  $('submit').textContent=m==='login'?'লগ ইন করুন':'অ্যাকাউন্ট তৈরি করুন';
+  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)go(+b.dataset.go);
+  if(b.dataset.mode)setMode(b.dataset.mode);
+  if(b.dataset.event){
+    if(!user){$('msg').textContent='ইভেন্ট বাছাই করতে আগে সাইন আপ বা লগ ইন করুন।';go(3);return}
+    b.disabled=true;
+    try{user=await api('rsvp',{id:+b.dataset.event});render()}catch(err){b.textContent=err.message;b.disabled=false}
+  }
+  if(b.hasAttribute('data-support')){$('smsg').textContent='';$('support').showModal()}
+});
+$('close').onclick=()=>$('support').close();
+all('[name=type]').forEach(r=>r.onchange=()=>{$('text').placeholder=r.dataset.hint;$('smsg').textContent=''});
+$('wa').onclick=e=>{
+  const type=document.querySelector('[name=type]:checked')?.value,t=$('text').value.trim();
+  const err=!type?'আগে সমস্যার ধরন বেছে নিন।':type==='অন্য কিছু'&&!t?'বিষয়টি সংক্ষেপে লিখুন।':'';
+  $('smsg').textContent=err;
+  if(err){e.preventDefault();return}
+  const body=['OnnoPoth সাপোর্ট','ধরন: '+type,user?'নাম: '+user.name:'',t?'বিস্তারিত: '+t:''].filter(Boolean).join('\n');
+  $('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(body)}`;
+};
+$('show').onchange=()=>$('pw').type=$('show').checked?'text':'password';
+$('out').onclick=async()=>{
+  try{await api('logout',{})}catch(e){}
+  setToken('');user=null;$('text').value='';all('[name=type]').forEach(r=>r.checked=false);setMode('login');render();
+};
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),pw=$('pw').value;
+  const login=$('uid').value.trim().toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+  const fail=t=>$('msg').textContent=t;
+  if(mode==='signup'&&!name)return fail('আপনার নাম লিখুন।');
+  if(!/^(01[3-9]\d{8}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(login))return fail('সঠিক মোবাইল নম্বর বা ইমেইল লিখুন।');
+  if(pw.length<6)return fail('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+  $('submit').disabled=true;fail('অপেক্ষা করুন…');
+  try{
+    setToken('');
+    setToken((await api(mode,{name,login,pw})).token);
+    user=await api('me');$('form').reset();$('pw').type='password';fail('');render();
+    if(mode==='signup')setEdit(true);
+  }catch(err){fail(err.message)}
+  $('submit').disabled=false;
+};
+$('pform').onsubmit=async e=>{
   e.preventDefault();
   const d=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]));
   d.phone=d.phone.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/[\s-]/g,'').replace(/^\+?88/,'');
@@ -216,56 +261,16 @@ $('pform').onsubmit=e=>{
   if(err){$('pmsg').textContent=err;return}
   if(d.inst===OTHER)d.inst=d.other;
   delete d.other;
-  const {name,...profile}=d;Object.assign(users[me],{name,profile});save();render();
+  const {name,...profile}=d;
+  try{user=await api('me',{name,profile});render()}catch(x){$('pmsg').textContent=x.message}
 };
-function setMode(m){
-  mode=m;$('nameRow').hidden=m==='login';$('msg').textContent='';
-  $('submit').textContent=m==='login'?'লগ ইন করুন':'অ্যাকাউন্ট তৈরি করুন';
-  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.go)go(+b.dataset.go);
-  if(b.dataset.mode)setMode(b.dataset.mode);
-  if(b.dataset.event){
-    const u=users[me],n=b.dataset.event;
-    if(!u){$('msg').textContent='ইভেন্ট বাছাই করতে আগে সাইন আপ বা লগ ইন করুন।';go(3);return}
-    u.events=u.events.includes(n)?u.events.filter(x=>x!==n):[...u.events,n];save();render();
-  }
-  if(b.hasAttribute('data-support')){
-    $('smsg').textContent='';$('support').showModal();
-  }
-});
-$('close').onclick=()=>$('support').close();
-all('[name=type]').forEach(r=>r.onchange=()=>{$('text').placeholder=r.dataset.hint;$('smsg').textContent=''});
-$('wa').onclick=e=>{
-  const type=document.querySelector('[name=type]:checked')?.value,t=$('text').value.trim(),u=users[me];
-  const err=!type?'আগে সমস্যার ধরন বেছে নিন।':type==='অন্য কিছু'&&!t?'বিষয়টি সংক্ষেপে লিখুন।':'';
-  $('smsg').textContent=err;
-  if(err){e.preventDefault();return}
-  const body=['OnnoPoth সাপোর্ট','ধরন: '+type,u?'নাম: '+u.name:'',t?'বিস্তারিত: '+t:''].filter(Boolean).join('\n');
-  $('wa').href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(body)}`;
-};
-$('show').onchange=()=>$('pw').type=$('show').checked?'text':'password';
-$('out').onclick=()=>{me='';$('text').value='';all('[name=type]').forEach(r=>r.checked=false);save();setMode('login');render()};
-$('form').onsubmit=async e=>{
-  e.preventDefault();
-  const name=$('name').value.trim(),pw=$('pw').value;
-  const id=$('uid').value.trim().toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
-  const fail=t=>$('msg').textContent=t;
-  if(mode==='signup'&&!name)return fail('আপনার নাম লিখুন।');
-  if(!/^(01[3-9]\d{8}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(id))return fail('সঠিক মোবাইল নম্বর বা ইমেইল লিখুন।');
-  if(pw.length<6)return fail('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
-  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+':'+pw));
-  const hash=[...new Uint8Array(bytes)].join('.');
-  if(mode==='signup'){
-    if(users[id])return fail('এই অ্যাকাউন্ট আগে থেকেই আছে। লগ ইন করুন।');
-    users[id]={name,hash,events:[]};
-  }else if(!users[id]||users[id].hash!==hash)return fail('তথ্য মিলছে না। আবার চেষ্টা করুন।');
-  me=id;save();$('form').reset();$('pw').type='password';fail('');render();
-  if(mode==='signup')setEdit(true);
-};
-render();mark(0);
+mark(0);
+(async()=>{
+  $('events').append(el('p','ইভেন্ট লোড হচ্ছে…'));
+  try{list=await api('events')}catch(e){$('events').replaceChildren(el('p',e.message));return}
+  if(token)try{user=await api('me')}catch(e){}
+  render();
+})();
 </script>
 </body>
 </html>
